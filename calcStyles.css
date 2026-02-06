@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    width: 100%;
+}
+
+.calculator-wrapper {
+    background: linear-gradient(145deg, #ffffff, #f1f8f4);
+    border-radius: 35px;
+    padding: 25px;
+    box-shadow: 
+        0 20px 60px rgba(76, 175, 80, 0.3),
+        0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.calculator {
+    background: linear-gradient(145deg, #fafafa, #ffffff);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.display {
+    background: linear-gradient(145deg, #e8f5e9, #ffffff);
+    color: #4a4a4a;
+    font-size: 2.5rem;
+    font-weight: 400;
+    text-align: right;
+    padding: 15px 15px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-shadow: 
+        inset 3px 3px 8px rgba(0, 0, 0, 0.1),
+        inset -3px -3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    border: none;
+    font-size: 1.4rem;
+    font-weight: 500;
+    padding: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 
+        6px 6px 12px rgba(0, 0, 0, 0.15),
+        -6px -6px 12px rgba(255, 255, 255, 0.9),
+        inset 0px 0px 0px rgba(0, 0, 0, 0);
+    position: relative;
+    overflow: visible;
+}
+
+.btn:active {
+    box-shadow: 
+        inset 3px 3px 8px rgba(0, 0, 0, 0.15),
+        inset -2px -2px 6px rgba(255, 255, 255, 0.7);
+    transform: translateY(2px);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+/*
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+*/
+.btn-number {
+    background: linear-gradient(145deg, #f5f5f5, #ffffff);
+    color: #333;
+    font-weight: 500;
+}
+
+.btn-number:hover {
+    background: linear-gradient(145deg, #eeeeee, #f8f8f8);
+    box-shadow: 
+        7px 7px 14px rgba(0, 0, 0, 0.18),
+        -7px -7px 14px rgba(255, 255, 255, 1);
+}
+
+.btn-function {
+    background: linear-gradient(145deg, #e0e0e0, #efefef);
+    color: #333;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.btn-function:hover {
+    background: linear-gradient(145deg, #d5d5d5, #e8e8e8);
+    box-shadow: 
+        7px 7px 14px rgba(0, 0, 0, 0.18),
+        -7px -7px 14px rgba(255, 255, 255, 1);
+}
+
+.btn-operator {
+    background: linear-gradient(145deg, #81c784, #66bb6a);
+    color: white;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+.btn-operator:hover {
+    background: linear-gradient(145deg, #66bb6a, #4caf50);
+    box-shadow: 
+        7px 7px 14px rgba(76, 175, 80, 0.3),
+        -7px -7px 14px rgba(255, 255, 255, 0.8);
+}
+
+.btn-zero {
+    grid-column: span 2;
+    border-radius: 30px;
+    width: 135px;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .display {
+        font-size: 2.5rem;
+        padding: 20px 15px;
+        min-height: 80px;
+    }
+    
+    .btn {
+        font-size: 1.5rem;
+        padding: 20px;
+    }
+    
+    .btn-operator {
+        font-size: 1.7rem;
+    }
+    
+    .calculator-wrapper {
+        padding: 15px;
+    }
+    
+    .calculator {
+        padding: 15px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .display {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        font-size: 1.3rem;
+        padding: 15px;
+    }
+    
+    .btn-operator {
+        font-size: 1.5rem;
+    }
+}
