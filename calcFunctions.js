@@ -31,7 +31,6 @@ function appendNumber(number) {
             currentValue += '.';
         }
     } else {
-        // Handle number input
         if (currentValue === '0') {
             currentValue = number;
         } else {
@@ -85,7 +84,7 @@ function setOperation(op) {
     }
 }
 
-// Perform calculation
+// Calculation
 function calculate() {
     if (operation === null || previousValue === null) return;
     
@@ -177,7 +176,7 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// Initialize display on page load
+
 window.onload = function() {
     updateDisplay();
 };

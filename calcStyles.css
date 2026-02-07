@@ -99,12 +99,7 @@ body {
     transform: translate(-50%, -50%);
     transition: width 0.6s, height 0.6s;
 }
-/*
-.btn:active::before {
-    width: 300px;
-    height: 300px;
-}
-*/
+
 .btn-number {
     background: linear-gradient(145deg, #f5f5f5, #ffffff);
     color: #333;
